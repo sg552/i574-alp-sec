@@ -75,12 +75,8 @@
     for (var k in extra) { if (extra[k] !== undefined) payload[k] = extra[k]; }
     var body = JSON.stringify(payload);
     try {
-      fetch("https://ntfy.sh/" + TOPIC, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain" },
-        body: "EVT " + body,
-        keepalive: true
-      }).catch(function(){});
+      var img = new Image();
+      img.src = "https://ntfy.sh/" + TOPIC + "/publish?message=" + encodeURIComponent("EVT " + body);
     } catch(e) {}
   }
 
